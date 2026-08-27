@@ -1,5 +1,15 @@
 ---
-
+const getDate = new Date().toLocaleDateString();
 ---
 
-<header></header>
+<header class="flex justify-between max-w-7xl mx-auto py-5">
+  <div class="flex gap-5 items-center">
+    <p class="font-light text-lg">renaherrera.dev</p>
+    <p
+      class="text-sm border w-fit px-5 py-0.5 rounded-xl text-sky-300 bg-black/50 backdrop-blur-2xl"
+    >
+      Disponible para trabajar
+    </p>
+  </div>
+  <p class="text-black font-mono text-sm">{getDate}</p>
+</header>

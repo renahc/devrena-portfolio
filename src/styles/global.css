@@ -1,2 +1,9 @@
 @import "tailwindcss";
 
+body {
+  font-family: 'Onest Variable', sans-serif;
+}
+
+@theme {
+    --font-mono: 'JetBrains Mono Variable', sans-serif 
+}
