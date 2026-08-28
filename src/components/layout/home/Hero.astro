@@ -1,0 +1,59 @@
+---
+
+---
+
+<section
+  class="flex flex-col justify-end h-dvh pt-24 pb-20 max-w-6xl mx-auto animate-fade-in-up"
+>
+  <p
+    class="absolute flex h-full w-full justify-center items-center text-[15rem] font-bold animate-fade-in-down font-mono text-white/30"
+  >
+    <span
+      id="word-switcher"
+      class="transition-all duration-500 ease-in-out inline-block"
+    >
+    </span>
+  </p>
+  <article class="flex flex-col space-y-2 pb-5">
+    <h1 class="font-bold text-7xl">Hola, soy Renato Herrera</h1>
+    <h2 class="text-3xl font-semibold font-mono text-sky-300">
+      Desarrollador Fullstack
+    </h2>
+    <p
+      class="max-w-2xl text-pretty text-gray-300 font-light text-lg leading-relaxed"
+    >
+      Disfruto el proceso de armar una web por completo: desde pensar cómo se
+      verá por fuera, hasta hacer que todo funcione de manera impecable por
+      dentro.
+    </p>
+  </article>
+</section>
+
+<script>
+  let intervalId: any;
+
+  document.addEventListener("astro:page-load", () => {
+    if (intervalId) clearInterval(intervalId);
+
+    const wordContainer = document.getElementById("word-switcher");
+    if (!wordContainer) return;
+
+    const words = ["APRENDER", "CREAR", "INNOVAR"];
+    let currentIndex = 0;
+
+    wordContainer.textContent = words[currentIndex];
+
+    const animation = () => {
+      wordContainer.classList.add("opacity-0");
+      setTimeout(() => {
+        currentIndex = (currentIndex + 1) % words.length;
+        wordContainer.textContent = words[currentIndex];
+        wordContainer?.classList.remove("opacity-0");
+      }, 500);
+    };
+
+    intervalId = setInterval(() => {
+      animation();
+    }, 2500);
+  });
+</script>

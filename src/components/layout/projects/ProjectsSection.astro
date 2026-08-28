@@ -1,0 +1,26 @@
+---
+import Bento from "../global/Bento.astro";
+import BentoItem from "../../ui/BentoItem.astro";
+---
+
+<section
+  class="h-full max-w-6xl mx-auto flex flex-col justify-center animate-blurred-fade-in"
+>
+  <h2 class="text-5xl font-bold pb-0.5">Mis Proyectos</h2>
+  <p class="font-light text-gray-300 leading-relaxed pb-5">
+    Aquí puedes ver algunos de los proyectos en los que he trabajado.
+  </p>
+
+  <Bento class="h-full w-full max-h-130">
+    <BentoItem
+      class="col-start-3 row-start-1 col-span-2 row-span-4 md:col-start-3 md:row-start-1 md:col-span-2 md:row-span-4"
+    >
+      0
+    </BentoItem>
+    <BentoItem
+      class="col-start-1 row-start-1 col-span-2 row-span-4 md:col-start-1 md:row-start-1 md:col-span-2 md:row-span-4"
+    >
+      1
+    </BentoItem>
+  </Bento>
+</section>
