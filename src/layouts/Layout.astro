@@ -17,6 +17,15 @@ import "@fontsource-variable/jetbrains-mono/wght.css";
     <title>Astro Basics</title>
   </head>
   <body class="relative min-h-screen text-white">
+    <p
+      class="absolute flex h-full w-full justify-center items-center text-[15rem] font-bold animate-fade-in-down font-mono text-white/30"
+    >
+      <span
+        id="word-switcher"
+        class="transition-all duration-500 ease-in-out inline-block"
+      >
+      </span>
+    </p>
     <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
       <div
         class="absolute inset-0 z-0"
@@ -56,3 +65,25 @@ import "@fontsource-variable/jetbrains-mono/wght.css";
     height: 100%;
   }
 </style>
+<script>
+  const wordContainer = document.getElementById("word-switcher");
+  const words = ["APRENDER", "CREAR", "INNOVAR"];
+  let currentIndex = 0;
+
+  if (wordContainer) wordContainer.textContent = words[currentIndex];
+
+  const animation = () => {
+    wordContainer?.classList.add("opacity-0");
+    setTimeout(() => {
+      currentIndex = (currentIndex + 1) % words.length;
+      if (wordContainer) {
+        wordContainer.textContent = words[currentIndex];
+      }
+      wordContainer?.classList.remove("opacity-0");
+    }, 500);
+  };
+
+  setInterval(() => {
+    animation();
+  }, 2500);
+</script>
